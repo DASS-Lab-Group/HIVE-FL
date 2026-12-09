@@ -1,0 +1,391 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --ink-900: 10 12 17;
+  --ink-800: 16 19 26;
+  --ink-700: 22 26 35;
+  --ink-600: 29 34 48;
+  --ink-500: 39 46 64;
+  --paper: 243 241 234;
+  --mist: 138 147 166;
+  --fog: 91 99 119;
+  --line: 36 42 56;
+  --signal: 201 242 106;
+  --signal-dim: 74 90 33;
+  --warn: 242 101 63;
+  --azure: 63 198 232;
+  --azure-dim: 30 90 107;
+  --azure-soft: 183 233 245;
+  --agx: 232 162 63;
+  --agx-dim: 107 79 30;
+  --agx-soft: 245 217 176;
+  --nano: 232 93 158;
+  --nano-dim: 107 38 72;
+  --nano-soft: 245 192 218;
+  --chart-grid: 29 34 48;
+  --chart-grid-strong: 39 46 64;
+  --chart-label: 138 147 166;
+  --chart-band: 201 242 106;
+  --panel-highlight: 255 255 255;
+  --panel-shadow: 0 0 0;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ink-900: 244 247 251;
+  --ink-800: 255 255 255;
+  --ink-700: 236 240 246;
+  --ink-600: 222 228 237;
+  --ink-500: 198 208 221;
+  --paper: 21 29 43;
+  --mist: 63 75 94;
+  --fog: 100 116 139;
+  --line: 207 216 228;
+  --signal: 91 135 25;
+  --signal-dim: 224 238 204;
+  --warn: 194 57 31;
+  --azure: 7 136 168;
+  --azure-dim: 207 239 246;
+  --azure-soft: 224 246 250;
+  --agx: 180 104 0;
+  --agx-dim: 250 232 203;
+  --agx-soft: 255 244 224;
+  --nano: 190 45 105;
+  --nano-dim: 248 216 231;
+  --nano-soft: 253 235 244;
+  --chart-grid: 220 227 236;
+  --chart-grid-strong: 183 194 209;
+  --chart-label: 63 75 94;
+  --chart-band: 91 135 25;
+  --panel-highlight: 255 255 255;
+  --panel-shadow: 15 23 42;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background: rgb(var(--ink-900));
+  color: rgb(var(--paper));
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+::selection {
+  background: rgb(var(--signal));
+  color: rgb(var(--ink-900));
+}
+
+/* Focus visibility — never rely on color alone for interactive affordances. */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgb(var(--signal));
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.control {
+  width: 100%;
+  border: 1px solid rgb(var(--line));
+  border-radius: 0.5rem;
+  background: rgb(var(--ink-800));
+  padding: 0.6rem 0.7rem;
+  color: rgb(var(--paper));
+  font-size: 0.8rem;
+  line-height: 1.2rem;
+}
+
+.control::placeholder {
+  color: rgb(var(--fog));
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--ink-900));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--ink-500));
+  border-radius: 6px;
+  border: 2px solid rgb(var(--ink-900));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--mist));
+}
+
+.section-shell {
+  scroll-margin-top: 2rem;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.grid-backdrop {
+  background-image:
+    linear-gradient(to right, rgb(var(--paper) / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--paper) / 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+
+/* Slider */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgb(var(--line));
+  border-radius: 999px;
+  outline: none;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgb(var(--signal));
+  border: 3px solid rgb(var(--ink-900));
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgb(var(--signal) / 0.4);
+}
+input[type='range']::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgb(var(--signal));
+  border: 3px solid rgb(var(--ink-900));
+  cursor: pointer;
+}
+
+/* Sidebar nav: thin, unobtrusive scrollbar that never visually collides with
+   body copy — the rail itself is also kept out of the content column via
+   layout padding in App.tsx (see .content-gutter below). */
+.nav-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--ink-500)) transparent;
+}
+
+.figure-export-surface {
+  background: rgb(var(--ink-800));
+}
+
+.export-download-summary::-webkit-details-marker {
+  display: none;
+}
+
+.prompt-typing-cursor {
+  display: inline-block;
+  width: 1px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: rgb(var(--azure));
+  animation: prompt-cursor-blink 0.8s steps(1, end) infinite;
+}
+
+@keyframes prompt-cursor-blink {
+  0%, 45% { opacity: 1; }
+  46%, 100% { opacity: 0; }
+}
+
+:root[data-theme='light'] .grid-backdrop {
+  background-image:
+    linear-gradient(to right, rgb(var(--paper) / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--paper) / 0.055) 1px, transparent 1px);
+}
+.nav-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.nav-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.nav-scroll::-webkit-scrollbar-thumb {
+  background: rgb(var(--ink-500));
+  border-radius: 999px;
+}
+.nav-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--mist));
+}
+
+/* Light mode is a complete interface palette rather than a background inversion. */
+:root[data-theme='light'] .shadow-panel {
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.92) inset, 0 18px 50px -28px rgb(15 23 42 / 0.3);
+}
+
+:root[data-theme='light'] .figure-export-surface {
+  background: transparent;
+}
+
+:root[data-theme='light'] select,
+:root[data-theme='light'] textarea,
+:root[data-theme='light'] input {
+  color-scheme: light;
+}
+
+/* Explicit utility overrides keep light mode correct even when a running Vite
+   process still has the earlier Tailwind configuration cached. */
+html.light .bg-ink-900 { background-color: rgb(var(--ink-900)) !important; }
+html.light .bg-ink-800 { background-color: rgb(var(--ink-800)) !important; }
+html.light .bg-ink-700 { background-color: rgb(var(--ink-700)) !important; }
+html.light .bg-ink-600 { background-color: rgb(var(--ink-600)) !important; }
+html.light .bg-ink-500 { background-color: rgb(var(--ink-500)) !important; }
+
+html.light [class~='bg-ink-900/35'] { background-color: rgb(var(--ink-900) / .35) !important; }
+html.light [class~='bg-ink-900/45'] { background-color: rgb(var(--ink-900) / .45) !important; }
+html.light [class~='bg-ink-900/55'] { background-color: rgb(var(--ink-900) / .55) !important; }
+html.light [class~='bg-ink-900/70'] { background-color: rgb(var(--ink-900) / .70) !important; }
+html.light [class~='bg-ink-900/90'] { background-color: rgb(var(--ink-900) / .94) !important; }
+html.light [class~='bg-ink-800/40'] { background-color: rgb(var(--ink-800) / .40) !important; }
+html.light [class~='bg-ink-800/55'] { background-color: rgb(var(--ink-800) / .55) !important; }
+html.light [class~='bg-ink-800/60'] { background-color: rgb(var(--ink-800) / .60) !important; }
+html.light [class~='bg-ink-800/65'] { background-color: rgb(var(--ink-800) / .65) !important; }
+html.light [class~='bg-ink-800/70'] { background-color: rgb(var(--ink-800) / .70) !important; }
+html.light [class~='bg-ink-800/80'] { background-color: rgb(var(--ink-800) / .80) !important; }
+html.light [class~='bg-ink-700/70'] { background-color: rgb(var(--ink-700) / .70) !important; }
+html.light [class~='bg-ink-700/95'] { background-color: rgb(var(--ink-700) / .95) !important; }
+
+html.light .text-paper { color: rgb(var(--paper)) !important; }
+html.light [class~='text-paper/70'] { color: rgb(var(--paper) / .70) !important; }
+html.light [class~='text-paper/80'] { color: rgb(var(--paper) / .80) !important; }
+html.light [class~='text-paper/85'] { color: rgb(var(--paper) / .85) !important; }
+html.light [class~='text-paper/90'] { color: rgb(var(--paper) / .90) !important; }
+html.light .text-mist { color: rgb(var(--mist)) !important; }
+html.light .text-fog { color: rgb(var(--fog)) !important; }
+html.light [class~='text-fog/70'] { color: rgb(var(--fog) / .82) !important; }
+html.light .text-ink-900 { color: rgb(var(--ink-900)) !important; }
+html.light .text-signal { color: rgb(var(--signal)) !important; }
+html.light .text-warn { color: rgb(var(--warn)) !important; }
+html.light .text-azure { color: rgb(var(--azure)) !important; }
+html.light .text-agx { color: rgb(var(--agx)) !important; }
+html.light .text-nano { color: rgb(var(--nano)) !important; }
+
+html.light .bg-paper { background-color: rgb(var(--paper)) !important; }
+html.light [class~='bg-paper/30'] { background-color: rgb(var(--paper) / .30) !important; }
+html.light [class~='bg-paper/90'] { background-color: rgb(var(--paper) / .90) !important; }
+html.light .bg-mist { background-color: rgb(var(--mist)) !important; }
+html.light .bg-fog { background-color: rgb(var(--fog)) !important; }
+html.light .bg-line { background-color: rgb(var(--line)) !important; }
+html.light .bg-signal { background-color: rgb(var(--signal)) !important; }
+html.light [class~='bg-signal/5'] { background-color: rgb(var(--signal) / .05) !important; }
+html.light [class~='bg-signal/10'] { background-color: rgb(var(--signal) / .10) !important; }
+html.light [class~='bg-signal/90'] { background-color: rgb(var(--signal) / .90) !important; }
+html.light [class~='bg-signal/[0.045]'] { background-color: rgb(var(--signal) / .045) !important; }
+html.light [class~='bg-signal/[0.05]'] { background-color: rgb(var(--signal) / .05) !important; }
+html.light [class~='bg-signal/[0.055]'] { background-color: rgb(var(--signal) / .055) !important; }
+html.light [class~='bg-signal/[0.06]'] { background-color: rgb(var(--signal) / .06) !important; }
+html.light [class~='bg-signal/[0.07]'] { background-color: rgb(var(--signal) / .07) !important; }
+html.light [class~='bg-warn/10'] { background-color: rgb(var(--warn) / .10) !important; }
+html.light [class~='bg-warn/[0.06]'] { background-color: rgb(var(--warn) / .06) !important; }
+html.light [class~='bg-azure/10'] { background-color: rgb(var(--azure) / .10) !important; }
+html.light [class~='bg-nano/10'] { background-color: rgb(var(--nano) / .10) !important; }
+html.light [class~='bg-nano/[0.06]'] { background-color: rgb(var(--nano) / .06) !important; }
+
+html.light .border-line { border-color: rgb(var(--line)) !important; }
+html.light [class~='border-line/70'] { border-color: rgb(var(--line) / .70) !important; }
+html.light .border-fog { border-color: rgb(var(--fog)) !important; }
+html.light .border-mist { border-color: rgb(var(--mist)) !important; }
+html.light [class~='border-paper/25'] { border-color: rgb(var(--paper) / .25) !important; }
+html.light .border-signal { border-color: rgb(var(--signal)) !important; }
+html.light [class~='border-signal/30'] { border-color: rgb(var(--signal) / .30) !important; }
+html.light [class~='border-signal/35'] { border-color: rgb(var(--signal) / .35) !important; }
+html.light [class~='border-signal/40'] { border-color: rgb(var(--signal) / .40) !important; }
+html.light [class~='border-signal/50'] { border-color: rgb(var(--signal) / .50) !important; }
+html.light [class~='border-signal/60'] { border-color: rgb(var(--signal) / .60) !important; }
+html.light [class~='border-warn/40'] { border-color: rgb(var(--warn) / .40) !important; }
+html.light [class~='border-warn/50'] { border-color: rgb(var(--warn) / .50) !important; }
+html.light [class~='border-nano/40'] { border-color: rgb(var(--nano) / .40) !important; }
+
+html.light [class~='hover:bg-ink-700']:hover { background-color: rgb(var(--ink-700)) !important; }
+html.light [class~='hover:text-paper']:hover { color: rgb(var(--paper)) !important; }
+html.light [class~='hover:text-signal']:hover { color: rgb(var(--signal)) !important; }
+html.light [class~='hover:border-fog']:hover { border-color: rgb(var(--fog)) !important; }
+html.light [class~='hover:border-signal']:hover { border-color: rgb(var(--signal)) !important; }
+html.light .group:hover [class~='group-hover:text-paper'] { color: rgb(var(--paper)) !important; }
+html.light .group:hover [class~='group-hover:bg-mist'] { background-color: rgb(var(--mist)) !important; }
+
+/* Reserves a fixed left gutter on large screens so the fixed sidebar rail
+   never renders on top of page content, instead of relying on ad-hoc margins
+   per-section. */
+.content-gutter {
+  padding-left: 0;
+}
+@media (min-width: 1024px) {
+  .content-gutter {
+    padding-left: 15rem;
+  }
+}
+
+/* Scroll-triggered float-in used by IntersectionObserver-driven reveals
+   (see useInView + ParetoSection). Kept as plain CSS class transitions per
+   spec, independent of the Framer Motion animation system used elsewhere. */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Smooth accordion collapse/expand for grouped nav sections — CSS
+   grid-template-rows trick animates to intrinsic height without JS
+   measurement or layout thrashing. */
+.nav-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-collapse.expanded {
+  grid-template-rows: 1fr;
+}
+.nav-collapse > div {
+  overflow: hidden;
+}

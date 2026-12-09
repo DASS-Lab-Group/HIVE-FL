@@ -1,0 +1,37 @@
+{
+  "name": "hivefl",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "HIVE-FL: interactive design-space exploration for federated vision on a heterogeneous edge cluster",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 4173",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm test && npm run build"
+  },
+  "dependencies": {
+    "d3": "^7.9.0",
+    "framer-motion": "^11.3.28",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.0",
+    "@types/d3": "^7.4.3",
+    "@types/node": "^20.14.13",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "express": "^5.2.1",
+    "postcss": "^8.4.40",
+    "tailwindcss": "^3.4.7",
+    "typescript": "^5.5.4",
+    "vite": "^5.3.5",
+    "vitest": "^2.1.9"
+  }
+}

@@ -1,0 +1,17 @@
+node_modules
+dist
+.DS_Store
+*.local
+.vite
+*.tsbuildinfo
+.tsbuild-node
+
+# Local backend config (copy .env.example to .env — never commit it)
+.env
+.env.*
+!.env.example
+
+# Playwright
+test-results/
+playwright-report/
+dist-local/

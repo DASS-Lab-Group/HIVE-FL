@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>HIVE-FL: Interactive Design-Space Exploration for Federated Vision on a Heterogeneous Edge Cluster</title>
+    <meta
+      name="description"
+      content="Which algorithm, model, and batch size meet my accuracy, time, energy, and fairness needs on this cluster?"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F4F7FB" />
+    <script>
+      (() => {
+        let theme = 'light';
+        try { if (localStorage.getItem('hivefl-theme') === 'dark') theme = 'dark'; } catch (e) { /* storage unavailable */ }
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.classList.add(theme);
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="HIVE-FL: Interactive Design-Space Exploration for Federated Vision on a Heterogeneous Edge Cluster" />
+    <meta
+      property="og:description"
+      content="There is no universally best FL algorithm. The answer depends on what you optimize, where you run it, how you train, and how you measure success."
+    />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F4F7FB'/%3E%3Ccircle cx='11' cy='20' r='3.4' fill='%233FC6E8'/%3E%3Ccircle cx='19' cy='12' r='3.4' fill='%23E8A23F'/%3E%3Ccircle cx='23' cy='22' r='3.4' fill='%23E85D9E'/%3E%3C/svg%3E" />
+  </head>
+  <body class="bg-ink-900 text-paper font-body antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
