@@ -35,7 +35,7 @@ export default function ClusterCard({ cluster, compact = false, dataset }: { clu
             <tr><td className="py-1 pr-3 text-paper">RTX 5070 Ti workstation</td><td className="py-1 pr-3">1</td><td className="py-1 pr-3">Server: aggregation and test-set evaluation</td><td className="py-1">n/a</td></tr>
           </tbody>
         </table>
-        <p className="mt-2 text-[11px] leading-snug text-mist">Wired 100 Mbps switch; NVIDIA FLARE; on-board INA3221 power sampled at 10 Hz.</p>
+        <p className="mt-2 text-[11px] leading-snug text-mist">Wired 1 Gbps network (about 940 Mbit/s measured); NVIDIA FLARE; on-board INA3221 power sampled at 10 Hz.</p>
       </div>}
     </div>
   );

@@ -48,7 +48,7 @@ export default function ClusterTopology({ cluster, dataset }: { cluster?: Hivefl
 
         {/* Switch */}
         <rect x={X0} y={SW_Y} width={W - 2 * X0} height={36} rx={8} fill="rgb(var(--ink-600))" stroke="rgb(var(--fog))" strokeWidth={1.4} data-testid="topology-switch" />
-        <text x={W / 2} y={SW_Y + 23} textAnchor="middle" fontSize={13} fontWeight={700} fill="rgb(var(--paper))">wired 100 Mbps switch</text>
+        <text x={W / 2} y={SW_Y + 23} textAnchor="middle" fontSize={13} fontWeight={700} fill="rgb(var(--paper))">wired 1 Gbps network (about 940 Mbit/s measured)</text>
 
         {/* Boards */}
         {cluster.boards.map((b, i) => {
