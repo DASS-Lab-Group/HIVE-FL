@@ -1,7 +1,7 @@
 # HIVE-FL
 
 Interactive system-level design-space exploration for federated vision on a heterogeneous edge cluster
-(4 Jetson AGX Orin and 4 Jetson Orin Nano boards, RTX 5070 Ti aggregation server, NVIDIA FLARE 2.4.2).
+(4 Jetson AGX Orin and 4 Jetson Orin Nano boards, RTX 5070 Ti aggregation server, NVIDIA FLARE 2.4.2). The interactive tool can be accessed at https://hive-fl-explorer-v2.vercel.app 
 
 - `explorer/`: the interactive Explore, Configure and Decide web app (Vite + React), deployed on Vercel.
 - `data/hivefl-results-clean.json`: all 78 configurations x 3 seeds (234 runs) on FEMNIST and Fed-ISIC2019,
